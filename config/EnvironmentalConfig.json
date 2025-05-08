@@ -1,0 +1,7 @@
+{
+    "LogLevel": "TRACE",
+    "MongoDBAddress": "10.91.132.15:27017",
+	"MongoDBUsername": "loggingUser",
+    "MongoDBPassword": "Welcome1$",
+	"NtzPort": "8080"
+}

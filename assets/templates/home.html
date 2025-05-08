@@ -1,0 +1,26 @@
+{{ define "home" }}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/css/jquery-ui.min.css">
+    <link rel="stylesheet" href="/assets/css/uiverse.css">
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <script src="/assets/js/jquery-3.3.1.min.js"></script>
+    <script src="/assets/js/jquery-ui.min.js"></script>
+    <script src="/assets/js/fontawesome-all.min.js"></script>
+    <script src="/assets/js/site.js"></script>
+</head>
+<body>
+<H1>Hi</H1>
+<button onclick="addDownloadLink('https://www.youtube.com/watch?v=cWFCrpfQ3yk')">Grab</button>
+<div class="loader"></div>
+<H1>Library</H1>
+<button onclick="showLib()">Show Library</button>
+<H1>Add to Collection</H1>
+<button onclick="newDownload()">Add</button>
+</body>
+</html>
+{{end}}
