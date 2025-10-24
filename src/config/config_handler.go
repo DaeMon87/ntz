@@ -10,6 +10,9 @@ const (
 	KeyApplicationName string = "ApplicationName"
 	KeyListenPort      string = "NtzPort"
 	KeyLogLevel        string = "LogLevel"
+
+	DefaultApplicationName string = "Ntz"
+	DefaultListenPort      string = "8000"
 )
 
 type NtzConfig struct {
@@ -19,8 +22,8 @@ type NtzConfig struct {
 func parseConfig() NtzConfig {
 	var config NtzConfig
 
-	config.Core.ApplicationName = cfg.GetString(KeyApplicationName, "Ntz")
-	config.Core.ListeningPort = cfg.GetString(KeyListenPort, "8000")
+	config.Core.ApplicationName = cfg.GetString(KeyApplicationName, DefaultApplicationName)
+	config.Core.ListeningPort = cfg.GetString(KeyListenPort, DefaultListenPort)
 
 	return config
 }
