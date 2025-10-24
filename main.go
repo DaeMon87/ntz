@@ -44,7 +44,7 @@ func main() {
 	// Configure app
 	app.Static("/", "./public")
 
-	// Routing REST
+	// TODO: Routing REST
 	//app.Get("/api/tasks", controllers.FetchTasks)
 	//app.Post("/api/tasks", controllers.CreateTask)
 	//app.Get("/api/tasks/:id", controllers.FetchTask)
