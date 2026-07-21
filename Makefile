@@ -1,4 +1,5 @@
 MAIN_PACKAGE_PATH := ./
+PRIVATE := GOPRIVATE=github.com/*
 BINARY_NAME := Ntz.exe
 
 # Get application version
@@ -14,7 +15,12 @@ help: # Show this message
 
 .PHONY: add-deps
 add-deps: # Add a dependency (make add-deps dep=<dependency>)
-	GOPRIVATE=github.com/* go get -v $(dep)
+	${PRIVATE} go get -v $(dep)
+	go mod tidy
+
+.PHONY: upgrade-deps
+upgrade-deps: # upgrade all dependencies to latest
+	${PRIVATE} go get -u -t -v all
 	go mod tidy
 
 .PHONY: audit
