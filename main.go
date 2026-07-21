@@ -15,8 +15,8 @@ import (
 )
 
 var (
-	Version   = "dev"
-	CommitSHA = "unknown"
+	Version   = "DEV"
+	CommitSHA = "UNKNOWN"
 )
 
 func main() {
