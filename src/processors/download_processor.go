@@ -2,16 +2,17 @@ package processors
 
 import (
 	"context"
-	"github.com/wader/goutubedl"
 	"io"
 	"log"
 	"os"
+
+	"github.com/wader/goutubedl"
 )
 
 func ExecuteYTDownload(url, output string) error {
 
 	// TODO: hard set path to yt-dlp
-	goutubedl.Path = "C:\\Users\\craig.atwood\\AppData\\Local\\Microsoft\\WinGet\\Packages\\yt-dlp.yt-dlp_Microsoft.Winget.Source_8wekyb3d8bbwe\\yt-dlp.exe"
+	goutubedl.Path = "/usr/bin/yt-dlp"
 
 	result, err := goutubedl.New(context.Background(), url, goutubedl.Options{})
 	if err != nil {

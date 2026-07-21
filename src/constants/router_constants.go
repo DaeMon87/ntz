@@ -6,4 +6,7 @@ const (
 	RouterPathTemplates  = "assets/templates/*.html"
 
 	RouterTemplateHome = "home"
+
+	RouterEngineDirectory = "./views"
+	RouterEngineExtension = ".tmpl"
 )

@@ -1,0 +1,43 @@
+MAIN_PACKAGE_PATH := ./
+BINARY_NAME := go-library-test
+
+.PHONY: help
+help: # Show this message
+	@grep -E '^[a-zA-Z_-]+:.*?# .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?# "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
+
+.PHONY: add-deps
+add-deps: # Add a dependency (make add-deps dep=<dependency>)
+	GOPRIVATE=github.com/* go get -v $(dep)
+	go mod tidy
+
+.PHONY: audit
+audit: # run quality control checks
+	go mod verify
+	go vet ./...
+	go run honnef.co/go/tools/cmd/staticcheck@latest -checks=all,-ST1000,-U1000 ./...
+	go run golang.org/x/vuln/cmd/govulncheck@latest -show=verbose ./...
+	go test -race -buildvcs -vet=off ./...
+
+.PHONY: setup-output
+setup-output: # Create the output location
+	mkdir -p ./output
+
+.PHONY: local-build
+local-build: setup-output # Build the project for local
+	go build -o=./output/${BINARY_NAME} ${MAIN_PACKAGE_PATH}
+
+.PHONY: local-run
+local-run: setup-output local-build # Run the project locally
+	./output/${BINARY_NAME}
+
+.PHONY: test
+test:
+	go test -v ./...
+
+.PHONY: build
+build: setup-output # Build the project
+	go build -o=./output/${BINARY_NAME} ${MAIN_PACKAGE_PATH}
+
+.PHONY: update-packages
+update-packages: # Build the project
+	GOPRIVATE=code.directpay.online/* go get -u ./...

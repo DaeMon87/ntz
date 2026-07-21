@@ -1,9 +1,10 @@
 package config
 
 import (
+	"log"
+
 	cfg "github.com/DaeMon87/coretoolkit/src/ConfigurationSupport"
 	"github.com/DaeMon87/coretoolkit/src/logger"
-	"log"
 )
 
 const (
@@ -11,7 +12,7 @@ const (
 	KeyListenPort      string = "NtzPort"
 	KeyLogLevel        string = "LogLevel"
 
-	DefaultApplicationName string = "Ntz"
+	DefaultapplicationName string = "Ntz"
 	DefaultListenPort      string = "8000"
 )
 
@@ -22,7 +23,7 @@ type NtzConfig struct {
 func parseConfig() NtzConfig {
 	var config NtzConfig
 
-	config.Core.ApplicationName = cfg.GetString(KeyApplicationName, DefaultApplicationName)
+	config.Core.ApplicationName = cfg.GetString(KeyApplicationName, DefaultapplicationName)
 	config.Core.ListeningPort = cfg.GetString(KeyListenPort, DefaultListenPort)
 
 	return config

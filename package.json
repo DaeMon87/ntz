@@ -22,14 +22,14 @@
   "homepage": "https://github.com/DaeMon87/ntz#readme",
   "description": "",
   "dependencies": {
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
     "react-router-dom": "^7.9.4"
   },
   "devDependencies": {
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
-    "esbuild": "^0.25.11",
+    "esbuild": "0.25.12",
     "esbuild-sass-plugin": "^3.3.1"
   }
 }
