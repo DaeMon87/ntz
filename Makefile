@@ -1,5 +1,12 @@
 MAIN_PACKAGE_PATH := ./
-BINARY_NAME := go-library-test
+BINARY_NAME := Ntz.exe
+
+# Get application version
+VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo "v0.0.0")
+COMMIT_SHA ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo "unknown")
+
+PKG := main
+LDFLAGS := -X '$(PKG).Version=$(VERSION)' -X '$(PKG).CommitSHA=$(COMMIT_SHA)'
 
 .PHONY: help
 help: # Show this message
@@ -36,7 +43,7 @@ test:
 
 .PHONY: build
 build: setup-output # Build the project
-	go build -o=./output/${BINARY_NAME} ${MAIN_PACKAGE_PATH}
+	go build -ldflags="$(LDFLAGS)" -o=./output/${BINARY_NAME} ${MAIN_PACKAGE_PATH}
 
 .PHONY: update-packages
 update-packages: # Build the project
