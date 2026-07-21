@@ -1,10 +1,13 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"fmt"
 	"log"
 	"os"
+	"os/signal"
+	"syscall"
 
 	"github.com/DaeMon87/coretoolkit/src/logger"
 	cfg "github.com/DaeMon87/ntz/src/config"
@@ -38,5 +41,19 @@ func main() {
 		sLogger.Error("Controller Startup Error:", err)
 	}
 
-	controller.Start()
+	// Exit Catcher
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	defer stop()
+
+	// Startup web server
+	go controller.Start()
+
+	<-ctx.Done()
+	sLogger.Info("shutdown signalled...")
+	shutdown()
+	sLogger.Info("shutdown complete->")
+}
+
+func shutdown() {
+	// Close connections
 }
