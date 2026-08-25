@@ -3,7 +3,7 @@ module github.com/DaeMon87/ntz
 go 1.25.0
 
 require (
-	github.com/DaeMon87/coretoolkit v0.0.4
+	github.com/DaeMon87/coretoolkit v0.0.5
 	github.com/gofiber/fiber/v2 v2.52.14
 	github.com/gofiber/template/html/v2 v2.1.3
 	github.com/wader/goutubedl v0.0.0-20260709181339-de9a691fa4ca
@@ -39,4 +39,4 @@ require (
 	gopkg.in/check.v1 v1.0.0-20201130134442-10cb98267c6c // indirect
 )
 
-//replace github.com/DaeMon87/coretoolkit => C:\ThisRMyStuffs\code\coretoolkit
+//replace github.com/DaeMon87/coretoolkit => /home/craiga/ThisRMyStuffs/code/coretoolkit
