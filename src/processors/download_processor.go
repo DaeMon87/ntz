@@ -19,7 +19,7 @@ func ExecuteYTDownload(url, output string) error {
 		log.Printf("Error occured creating download meta: %s", err)
 		return err
 	}
-	downloadResult, err := result.Download(context.Background(), "best")
+	downloadResult, err := result.Download(context.Background(), "bestaudio/best")
 	if err != nil {
 		log.Printf("Error occured downloading data : %s", err)
 		return err
