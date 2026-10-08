@@ -51,6 +51,10 @@ test:
 build: setup-output # Build the project
 	go build -ldflags="$(LDFLAGS)" -o=./output/${BINARY_NAME} ${MAIN_PACKAGE_PATH}
 
+.PHONY: docker-build
+docker-build: # Build the Docker image (compose runs Makefile build for Version/CommitSHA)
+	docker compose build
+
 .PHONY: update-packages
 update-packages: # Build the project
 	GOPRIVATE=code.directpay.online/* go get -u ./...

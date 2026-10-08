@@ -1,10 +1,9 @@
 services:
   ntz:
-    #platform: linux/amd64
     build:
       context: .
-      args:
-        - GITHUB_TOKEN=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
+      additional_contexts:
+        coretoolkit: ../coretoolkit
     image: ntz:test
     ports:
       - 9005:8080

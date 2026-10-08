@@ -4,8 +4,9 @@ import (
 	"github.com/DaeMon87/coretoolkit/src/logger"
 	"github.com/DaeMon87/ntz/src/config"
 	"github.com/DaeMon87/ntz/src/constants"
-	"github.com/gofiber/fiber/v2"
-	"github.com/gofiber/template/html/v2"
+	"github.com/gofiber/fiber/v3"
+	"github.com/gofiber/fiber/v3/middleware/static"
+	"github.com/gofiber/template/html/v3"
 )
 
 type SiteController struct {
@@ -40,13 +41,13 @@ func (sc *SiteController) Start() {
 	if err != nil {
 		return
 	}
-
 }
 
 func (sc *SiteController) createWebsiteRouter() {
 
 	// Configure app
-	sc.app.Static("/", "./public")
+	// v2: sc.app.Static("/", "./public")
+	sc.app.Use("/", static.New("./public"))
 
 	// TODO: Routing REST
 	//app.Get("/api/tasks", controllers.FetchTasks)
@@ -66,6 +67,6 @@ func (sc *SiteController) createWebsiteRouter() {
 }
 
 // ViewHome React Application Root Page
-func (sc *SiteController) ViewHome(c *fiber.Ctx) error {
+func (sc *SiteController) ViewHome(c fiber.Ctx) error {
 	return c.Render("index", fiber.Map{})
 }
