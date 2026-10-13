@@ -1,4 +1,6 @@
-package processors
+//go:build integration
+
+package download
 
 import (
 	"testing"

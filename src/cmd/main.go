@@ -11,7 +11,7 @@ import (
 
 	"github.com/DaeMon87/coretoolkit/src/logger"
 	cfg "github.com/DaeMon87/ntz/src/config"
-	"github.com/DaeMon87/ntz/src/controllers"
+	"github.com/DaeMon87/ntz/src/web"
 )
 
 var (
@@ -36,7 +36,7 @@ func main() {
 	sLogger.Info("App Version: ", Version)
 	sLogger.Info("Commit SHA: ", CommitSHA)
 
-	controller, err := controllers.InitSiteController(config, sLogger)
+	controller, err := web.InitSiteController(config, sLogger)
 	if err != nil {
 		sLogger.Error("Controller Startup Error:", err)
 	}

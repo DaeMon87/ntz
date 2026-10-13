@@ -1,9 +1,8 @@
-package controllers
+package web
 
 import (
 	"github.com/DaeMon87/coretoolkit/src/logger"
 	"github.com/DaeMon87/ntz/src/config"
-	"github.com/DaeMon87/ntz/src/constants"
 	"github.com/gofiber/fiber/v3"
 	"github.com/gofiber/fiber/v3/middleware/static"
 	"github.com/gofiber/template/html/v3"
@@ -27,7 +26,7 @@ func InitSiteController(config config.NtzConfig, logger logger.Logger) (*SiteCon
 func (sc *SiteController) Start() {
 	sc.logger.Info("Listening on Web port ", sc.config.Core.ListeningPort)
 
-	sc.engine = html.New(constants.RouterEngineDirectory, constants.RouterEngineExtension)
+	sc.engine = html.New(RouterEngineDirectory, RouterEngineExtension)
 
 	// Create app
 	sc.app = fiber.New(fiber.Config{

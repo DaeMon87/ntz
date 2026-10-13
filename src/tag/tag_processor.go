@@ -1,27 +1,27 @@
-package processors
+package tag
 
 import (
 	"fmt"
 	"path/filepath"
 	"strings"
 
-	"github.com/DaeMon87/ntz/src/entities"
+	"github.com/DaeMon87/ntz/src/metadata"
 	"github.com/bogem/id3v2/v2"
 )
 
 // ReadAudioTags extracts ID3 metadata from an MP3 file at path.
-func ReadAudioTags(path string) (entities.AudioMetadata, error) {
+func ReadAudioTags(path string) (metadata.AudioMetadata, error) {
 	if err := validateMP3Path(path); err != nil {
-		return entities.AudioMetadata{}, err
+		return metadata.AudioMetadata{}, err
 	}
 
 	tag, err := id3v2.Open(path, id3v2.Options{Parse: true})
 	if err != nil {
-		return entities.AudioMetadata{}, fmt.Errorf("open audio tags: %w", err)
+		return metadata.AudioMetadata{}, fmt.Errorf("open audio tags: %w", err)
 	}
 	defer tag.Close()
 
-	meta := entities.AudioMetadata{
+	meta := metadata.AudioMetadata{
 		Title:       tag.Title(),
 		Artist:      tag.Artist(),
 		Album:       tag.Album(),
@@ -39,7 +39,7 @@ func ReadAudioTags(path string) (entities.AudioMetadata, error) {
 // WriteAudioTags applies non-empty fields from meta onto the MP3 at path.
 // Empty strings leave existing tag values unchanged. Cover art is replaced
 // only when meta.CoverArt is non-nil.
-func WriteAudioTags(path string, meta entities.AudioMetadata) error {
+func WriteAudioTags(path string, meta metadata.AudioMetadata) error {
 	if err := validateMP3Path(path); err != nil {
 		return err
 	}
@@ -130,7 +130,7 @@ func firstComment(tag *id3v2.Tag) string {
 	return ""
 }
 
-func firstCoverArt(tag *id3v2.Tag) *entities.CoverArt {
+func firstCoverArt(tag *id3v2.Tag) *metadata.CoverArt {
 	frames := tag.GetFrames(tag.CommonID("Attached picture"))
 	for _, frame := range frames {
 		pic, ok := frame.(id3v2.PictureFrame)
@@ -139,7 +139,7 @@ func firstCoverArt(tag *id3v2.Tag) *entities.CoverArt {
 		}
 		data := make([]byte, len(pic.Picture))
 		copy(data, pic.Picture)
-		return &entities.CoverArt{
+		return &metadata.CoverArt{
 			MimeType:    pic.MimeType,
 			Description: pic.Description,
 			Data:        data,

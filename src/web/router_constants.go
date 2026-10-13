@@ -1,4 +1,4 @@
-package constants
+package web
 
 const (
 	RouterPathFileAssets = "./assets/"

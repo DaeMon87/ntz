@@ -1,4 +1,4 @@
-package processors
+package tag
 
 import (
 	"bytes"
@@ -6,14 +6,14 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/DaeMon87/ntz/src/entities"
+	"github.com/DaeMon87/ntz/src/metadata"
 )
 
 func TestWriteAndReadAudioTags_roundTrip(t *testing.T) {
 	path := createTempMP3(t)
 
 	cover := []byte{0xFF, 0xD8, 0xFF, 0xD9} // minimal JPEG markers
-	want := entities.AudioMetadata{
+	want := metadata.AudioMetadata{
 		Title:       "Test Title",
 		Artist:      "Test Artist",
 		Album:       "Test Album",
@@ -22,7 +22,7 @@ func TestWriteAndReadAudioTags_roundTrip(t *testing.T) {
 		Genre:       "Electronic",
 		Track:       "3/12",
 		Comment:     "hello tags",
-		CoverArt: &entities.CoverArt{
+		CoverArt: &metadata.CoverArt{
 			MimeType:    "image/jpeg",
 			Description: "Front cover",
 			Data:        cover,
@@ -56,14 +56,14 @@ func TestWriteAndReadAudioTags_roundTrip(t *testing.T) {
 func TestWriteAudioTags_partialUpdateLeavesExistingFields(t *testing.T) {
 	path := createTempMP3(t)
 
-	if err := WriteAudioTags(path, entities.AudioMetadata{
+	if err := WriteAudioTags(path, metadata.AudioMetadata{
 		Title:  "Keep Me",
 		Artist: "Original Artist",
 	}); err != nil {
 		t.Fatalf("initial WriteAudioTags: %v", err)
 	}
 
-	if err := WriteAudioTags(path, entities.AudioMetadata{
+	if err := WriteAudioTags(path, metadata.AudioMetadata{
 		Artist: "Updated Artist",
 	}); err != nil {
 		t.Fatalf("partial WriteAudioTags: %v", err)
@@ -95,7 +95,7 @@ func TestWriteAudioTags_unsupportedExtension(t *testing.T) {
 		t.Fatalf("write fixture: %v", err)
 	}
 
-	err := WriteAudioTags(path, entities.AudioMetadata{Title: "Nope"})
+	err := WriteAudioTags(path, metadata.AudioMetadata{Title: "Nope"})
 	if err == nil {
 		t.Fatal("expected error for non-mp3 path")
 	}
@@ -120,7 +120,7 @@ func createTempMP3(t *testing.T) string {
 	return path
 }
 
-func assertCoreMetadata(t *testing.T, got, want entities.AudioMetadata) {
+func assertCoreMetadata(t *testing.T, got, want metadata.AudioMetadata) {
 	t.Helper()
 	if got.Title != want.Title {
 		t.Errorf("title: got %q want %q", got.Title, want.Title)

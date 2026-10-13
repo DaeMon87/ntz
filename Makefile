@@ -1,4 +1,4 @@
-MAIN_PACKAGE_PATH := ./
+MAIN_PACKAGE_PATH := ./src/cmd
 PRIVATE := GOPRIVATE=github.com/*
 BINARY_NAME := Ntz.exe
 
@@ -35,12 +35,20 @@ audit: # run quality control checks
 setup-output: # Create the output location
 	mkdir -p ./output
 
+.PHONY: frontend
+frontend: # Build the frontend assets
+	npm run dev
+
+.PHONY: frontend-install
+frontend-install: # Install frontend dependencies
+	npm ci
+
 .PHONY: local-build
-local-build: setup-output # Build the project for local
+local-build: setup-output frontend # Build the project for local
 	go build -o=./output/${BINARY_NAME} ${MAIN_PACKAGE_PATH}
 
 .PHONY: local-run
-local-run: setup-output local-build # Run the project locally
+local-run: local-build # Run the project locally
 	./output/${BINARY_NAME}
 
 .PHONY: test
@@ -48,7 +56,7 @@ test:
 	go test -v ./...
 
 .PHONY: build
-build: setup-output # Build the project
+build: setup-output # Build the Go binary
 	go build -ldflags="$(LDFLAGS)" -o=./output/${BINARY_NAME} ${MAIN_PACKAGE_PATH}
 
 .PHONY: docker-build

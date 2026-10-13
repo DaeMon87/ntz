@@ -1,8 +1,6 @@
 package config
 
 import (
-	"log"
-
 	cfg "github.com/DaeMon87/coretoolkit/src/ConfigurationSupport"
 	"github.com/DaeMon87/coretoolkit/src/logger"
 )
@@ -40,7 +38,6 @@ func GetLogLevel() string {
 func LoadConfig(caller, override string) (NtzConfig, error) {
 	err := cfg.InitialRead(caller, override)
 	if err != nil {
-		log.Fatal("Configuration error:", err)
 		return NtzConfig{}, err
 	}
 

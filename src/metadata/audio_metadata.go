@@ -1,4 +1,4 @@
-package entities
+package metadata
 
 type CoverArt struct {
 	MimeType    string

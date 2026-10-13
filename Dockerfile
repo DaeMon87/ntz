@@ -1,5 +1,5 @@
 ARG NODE_VERSION=24.7.0-alpine
-RG GO_VERSION=1.26-alpine
+ARG GO_VERSION=1.26-alpine
 ARG FINAL_VERSION=latest
 
 # =========================================
@@ -34,7 +34,6 @@ COPY --from=coretoolkit . /deps/coretoolkit
 
 COPY .git ./.git
 COPY Makefile go.mod go.sum ./
-COPY main.go ./
 COPY src ./src
 
 # Use Makefile `build` so Version/CommitSHA ldflags match local builds.

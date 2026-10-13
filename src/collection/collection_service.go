@@ -1,4 +1,4 @@
-package services
+package collection
 
 import (
 	"github.com/DaeMon87/coretoolkit/src/logger"
