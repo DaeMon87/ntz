@@ -9,7 +9,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/DaeMon87/coretoolkit/src/logger"
+	"github.com/DaeMon87/coretoolkit/logger"
 	cfg "github.com/DaeMon87/ntz/src/config"
 	"github.com/DaeMon87/ntz/src/web"
 )
@@ -29,7 +29,7 @@ func main() {
 		log.Fatal("Configuration error:", err)
 	}
 
-	logLevel := cfg.GetLogLevel()
+	logLevel := config.GetLogLevel()
 
 	sLogger := logger.NewStdLogger(logLevel)
 	sLogger.Info(fmt.Sprintf("%s Starting up...", config.Core.ApplicationName))

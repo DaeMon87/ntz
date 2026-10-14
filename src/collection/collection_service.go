@@ -1,7 +1,7 @@
 package collection
 
 import (
-	"github.com/DaeMon87/coretoolkit/src/logger"
+	"github.com/DaeMon87/coretoolkit/logger"
 	"github.com/DaeMon87/ntz/src/config"
 )
 

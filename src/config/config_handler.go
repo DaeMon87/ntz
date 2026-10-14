@@ -1,34 +1,25 @@
 package config
 
 import (
-	cfg "github.com/DaeMon87/coretoolkit/src/ConfigurationSupport"
-	"github.com/DaeMon87/coretoolkit/src/logger"
+	cfg "github.com/DaeMon87/coretoolkit/config"
+	"github.com/DaeMon87/coretoolkit/logger"
 )
 
 const (
-	KeyApplicationName string = "ApplicationName"
-	KeyListenPort      string = "NtzPort"
-	KeyLogLevel        string = "LogLevel"
+	KeyLogLevel string = "LogLevel"
 
-	DefaultapplicationName string = "Ntz"
+	DefaultApplicationName string = "Ntz"
 	DefaultListenPort      string = "8000"
+	DefaultLogLevel        int    = 2 // INFO
 )
 
 type NtzConfig struct {
-	Core cfg.ConfigSettingsCore
+	Core  cfg.CoreSettings
+	store *cfg.Store
 }
 
-func parseConfig() NtzConfig {
-	var config NtzConfig
-
-	config.Core.ApplicationName = cfg.GetString(KeyApplicationName, DefaultapplicationName)
-	config.Core.ListeningPort = cfg.GetString(KeyListenPort, DefaultListenPort)
-
-	return config
-}
-
-func GetLogLevel() string {
-	loglevel := cfg.GetString(KeyLogLevel, "INFO")
+func (c NtzConfig) GetLogLevel() string {
+	loglevel := c.store.GetString(KeyLogLevel, "INFO")
 	if _, ok := logger.LogLevel[loglevel]; ok {
 		return loglevel
 	}
@@ -36,10 +27,13 @@ func GetLogLevel() string {
 }
 
 func LoadConfig(caller, override string) (NtzConfig, error) {
-	err := cfg.InitialRead(caller, override)
+	store, err := cfg.Load(caller, override)
 	if err != nil {
 		return NtzConfig{}, err
 	}
 
-	return parseConfig(), nil
+	return NtzConfig{
+		Core:  store.ParseCoreSettings(DefaultApplicationName, DefaultListenPort, DefaultLogLevel),
+		store: store,
+	}, nil
 }

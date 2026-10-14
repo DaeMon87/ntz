@@ -1,7 +1,7 @@
 package web
 
 import (
-	"github.com/DaeMon87/coretoolkit/src/logger"
+	"github.com/DaeMon87/coretoolkit/logger"
 	"github.com/DaeMon87/ntz/src/config"
 	"github.com/gofiber/fiber/v3"
 	"github.com/gofiber/fiber/v3/middleware/static"
