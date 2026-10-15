@@ -1,0 +1,14 @@
+services:
+  ntz:
+    build:
+      context: .
+      target: production
+      secrets:
+        - github_token
+    image: ntz:prod
+    ports:
+      - 9005:8080
+
+secrets:
+  github_token:
+    environment: GITHUB_TOKEN

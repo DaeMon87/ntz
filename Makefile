@@ -1,6 +1,8 @@
 MAIN_PACKAGE_PATH := ./src/cmd
 PRIVATE := GOPRIVATE=github.com/*
 BINARY_NAME := Ntz.exe
+DOCKER_IMAGE ?= daemon87/ntz
+DOCKER_PLATFORMS ?= linux/amd64,linux/arm64
 
 # Get application version
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo "v0.0.0")
@@ -60,8 +62,30 @@ build: setup-output # Build the Go binary
 	go build -ldflags="$(LDFLAGS)" -o=./output/${BINARY_NAME} ${MAIN_PACKAGE_PATH}
 
 .PHONY: docker-build
-docker-build: # Build the Docker image (compose runs Makefile build for Version/CommitSHA)
+docker-build: docker-build-dev # Build the development Docker image (local coretoolkit)
+
+.PHONY: docker-build-dev
+docker-build-dev: # Build the development Docker image with local coretoolkit replace
 	docker compose build
+
+.PHONY: docker-build-prod
+docker-build-prod: # Build the production Docker image (coretoolkit from GitHub; needs GITHUB_TOKEN)
+	@test -n "$$GITHUB_TOKEN" || (echo "GITHUB_TOKEN must be set (PAT with repo read access)" >&2; exit 1)
+	docker compose -f compose.prod.yaml build
+
+.PHONY: docker-release
+docker-release: # Build and push multi-arch production image to Docker Hub (needs GITHUB_TOKEN)
+	@test -n "$$GITHUB_TOKEN" || (echo "GITHUB_TOKEN must be set (PAT with repo read access)" >&2; exit 1)
+	docker buildx build \
+		--target production \
+		--platform $(DOCKER_PLATFORMS) \
+		--build-arg VERSION="$(VERSION)" \
+		--build-arg COMMIT_SHA="$(COMMIT_SHA)" \
+		--secret id=github_token,env=GITHUB_TOKEN \
+		-t "$(DOCKER_IMAGE):$(VERSION)" \
+		-t "$(DOCKER_IMAGE):latest" \
+		--push \
+		.
 
 .PHONY: update-packages
 update-packages: # Build the project

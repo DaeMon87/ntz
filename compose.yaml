@@ -2,8 +2,9 @@ services:
   ntz:
     build:
       context: .
+      target: development
       additional_contexts:
         coretoolkit: ../coretoolkit
-    image: ntz:test
+    image: ntz:dev
     ports:
       - 9005:8080
