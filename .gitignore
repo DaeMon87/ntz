@@ -3622,5 +3622,9 @@
 /node_modules/varint/README.md
 /node_modules/varint/test.js
 /node_modules/.package-lock.json
-/output/Ntz.exe
 /public/assets/
+/output/
+/.idea/amazonq.xml
+/src/cmd/Ntz.exe
+/go.sum
+/CHANGEREQ.md

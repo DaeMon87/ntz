@@ -3,6 +3,8 @@ PRIVATE := GOPRIVATE=github.com/*
 BINARY_NAME := Ntz.exe
 DOCKER_IMAGE ?= daemon87/ntz
 DOCKER_PLATFORMS ?= linux/amd64,linux/arm64
+DOCKER_BUILDX_BUILDER ?= multiarch
+DOCKER_BUILDX_DEFAULT ?= default
 
 # Get application version
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo "v0.0.0")
@@ -66,17 +68,18 @@ docker-build: docker-build-dev # Build the development Docker image (local coret
 
 .PHONY: docker-build-dev
 docker-build-dev: # Build the development Docker image with local coretoolkit replace
-	docker compose build
+	BUILDX_BUILDER=$(DOCKER_BUILDX_DEFAULT) docker compose build
 
 .PHONY: docker-build-prod
 docker-build-prod: # Build the production Docker image (coretoolkit from GitHub; needs GITHUB_TOKEN)
 	@test -n "$$GITHUB_TOKEN" || (echo "GITHUB_TOKEN must be set (PAT with repo read access)" >&2; exit 1)
-	docker compose -f compose.prod.yaml build
+	BUILDX_BUILDER=$(DOCKER_BUILDX_DEFAULT) docker compose -f compose.prod.yaml build
 
 .PHONY: docker-release
 docker-release: # Build and push multi-arch production image to Docker Hub (needs GITHUB_TOKEN)
 	@test -n "$$GITHUB_TOKEN" || (echo "GITHUB_TOKEN must be set (PAT with repo read access)" >&2; exit 1)
 	docker buildx build \
+		--builder $(DOCKER_BUILDX_BUILDER) \
 		--target production \
 		--platform $(DOCKER_PLATFORMS) \
 		--build-arg VERSION="$(VERSION)" \
@@ -86,6 +89,17 @@ docker-release: # Build and push multi-arch production image to Docker Hub (need
 		-t "$(DOCKER_IMAGE):latest" \
 		--push \
 		.
+
+.PHONY: docker-buildx-use-default
+docker-buildx-use-default: # Select the default Docker builder for local compose builds
+	docker buildx use $(DOCKER_BUILDX_DEFAULT)
+
+.PHONY: docker-buildx-recreate
+docker-buildx-recreate: # Recreate the multi-arch buildx builder (run after network/DNS changes)
+	-docker buildx rm $(DOCKER_BUILDX_BUILDER)
+	docker buildx create --name $(DOCKER_BUILDX_BUILDER) --driver docker-container
+	docker buildx inspect $(DOCKER_BUILDX_BUILDER) --bootstrap
+	docker buildx use $(DOCKER_BUILDX_DEFAULT)
 
 .PHONY: update-packages
 update-packages: # Build the project

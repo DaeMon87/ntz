@@ -1,6 +1,5 @@
 @use 'hologram';
-
-body {background-color: #212121;}
+@use 'home';
 
 .hidden {
   display: none;

@@ -1,17 +1,40 @@
 import * as React from "react";
-import {Link} from "react-router-dom";
-import ButtonControl from "../components/ButtonControl";
+import AlbumCard from "../components/AlbumCard";
+import ArtistCard from "../components/ArtistCard";
+import HomeSection from "../components/HomeSection";
+import TrackCard from "../components/TrackCard";
+import {getSampleHomeData} from "../data/sampleHomeData";
 
-export default function Home (){
+export default function Home() {
+    const {recentlyAddedTracks, recentlyAddedArtists, recentlyAddedAlbums} = getSampleHomeData();
+
     return (
-        <div>
-            <div>Home</div>
-            <Link to="/about">About page</Link>
-            <Link to="/library">Collection</Link>
-            <ButtonControl onClick={undefined} disabled={false} className={"download"}>what is this</ButtonControl>
-            <ButtonControl className="btn btn-primary" onClick={undefined} disabled={false}>
-                Download
-            </ButtonControl>
+        <div className="home-page recommendations-container container">
+            <header className="home-brand">
+                <img
+                    className="home-brand-logo"
+                    src="/assets/img/ntz_hero_logo.png"
+                    alt="Ntz"
+                />
+            </header>
+
+            <HomeSection title="Recently Added Tracks">
+                {recentlyAddedTracks.map((track) => (
+                    <TrackCard key={track.id} track={track} />
+                ))}
+            </HomeSection>
+
+            <HomeSection title="Recently Added Artists">
+                {recentlyAddedArtists.map((artist) => (
+                    <ArtistCard key={artist.id} artist={artist} />
+                ))}
+            </HomeSection>
+
+            <HomeSection title="Recently Added Albums">
+                {recentlyAddedAlbums.map((album) => (
+                    <AlbumCard key={album.id} album={album} />
+                ))}
+            </HomeSection>
         </div>
     );
 }
