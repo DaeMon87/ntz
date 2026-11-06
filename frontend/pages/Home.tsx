@@ -9,7 +9,7 @@ export default function Home() {
     const {recentlyAddedTracks, recentlyAddedArtists, recentlyAddedAlbums} = getSampleHomeData();
 
     return (
-        <div className="home-page recommendations-container container">
+        <div className="home-page recommendations-container">
             <header className="home-brand">
                 <img
                     className="home-brand-logo"

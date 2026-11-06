@@ -1,8 +1,13 @@
 /* Home page — Stash-style recommendation rows, hologram aesthetic */
 
 .home-page {
-  padding-top: 1.5rem;
-  padding-bottom: 3rem;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 1.5rem 2rem 3rem;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
 }
 
 .home-brand {
@@ -14,7 +19,7 @@
 
 .home-brand-logo {
   display: block;
-  width: min(420px, 70vw);
+  width: min(588px, 63vw);
   height: auto;
   filter: drop-shadow(0 0 18px var(--cyan-glow));
 }
@@ -67,8 +72,8 @@
 }
 
 .media-card {
-  flex: 0 0 220px;
-  width: 220px;
+  flex: 0 0 286px;
+  width: 286px;
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -162,15 +167,141 @@
   font-size: 0.8rem;
 }
 
+.track-card,
+.artist-card,
+.album-card {
+  --media-fill-duration: 1.25s;
+  --media-inner-start: calc(var(--media-fill-duration) * 0.8);
+  --media-stagger: 0.16s;
+  --media-reveal-duration: 0.45s;
+
+  border-color: transparent;
+  clip-path: polygon(0 0, 0 0, 0 0);
+  animation: mediaCardFill var(--media-fill-duration) cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
 .track-card {
-  flex-basis: 240px;
-  width: 240px;
+  flex-basis: 312px;
+  width: 312px;
 }
 
 .artist-card,
 .album-card {
-  flex-basis: 200px;
-  width: 200px;
+  flex-basis: 260px;
+  width: 260px;
+}
+
+.track-card.card::before,
+.artist-card.card::before,
+.album-card.card::before {
+  display: none;
+}
+
+.media-anim-title,
+.media-anim-meta,
+.media-anim-submeta,
+.media-anim-image,
+.media-anim-chip {
+  opacity: 0;
+  animation-duration: var(--media-reveal-duration);
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.media-anim-title {
+  animation-name: mediaRevealText;
+  animation-delay: var(--media-inner-start);
+}
+
+.media-anim-meta,
+.media-anim-submeta {
+  animation-name: mediaRevealText;
+  animation-delay: calc(var(--media-inner-start) + var(--media-stagger));
+}
+
+.media-anim-image {
+  animation-name: mediaRevealImage;
+  animation-delay: calc(var(--media-inner-start) + var(--media-stagger) * 2);
+}
+
+.media-anim-chip {
+  animation-name: mediaRevealChip;
+  animation-delay: calc(var(--media-inner-start) + var(--media-stagger) * 3);
+}
+
+/* Artist has no meta layer — pull the image forward one stagger step */
+.artist-card .media-anim-image {
+  animation-delay: calc(var(--media-inner-start) + var(--media-stagger));
+}
+
+@keyframes mediaCardFill {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 0);
+  }
+  to {
+    /* Expanding triangle from top-left covers the full card toward bottom-right */
+    clip-path: polygon(0 0, 220% 0, 0 220%);
+  }
+}
+
+@keyframes mediaRevealText {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes mediaRevealImage {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+    filter: brightness(0.55) saturate(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1) saturate(1);
+  }
+}
+
+@keyframes mediaRevealChip {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track-card,
+  .artist-card,
+  .album-card,
+  .media-anim-title,
+  .media-anim-meta,
+  .media-anim-submeta,
+  .media-anim-image,
+  .media-anim-chip {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+  }
+
+  .track-card,
+  .artist-card,
+  .album-card {
+    border-color: rgba(0, 240, 255, 0.1);
+  }
 }
 
 @media (max-width: 600px) {
@@ -178,7 +309,7 @@
   .track-card,
   .artist-card,
   .album-card {
-    flex-basis: 170px;
-    width: 170px;
+    flex-basis: 221px;
+    width: 221px;
   }
 }

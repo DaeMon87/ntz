@@ -11,7 +11,7 @@ export default function ArtistCard({artist}: ArtistCardProps) {
 
     return (
         <article className="media-card artist-card card card-holo purple">
-            <div className="media-card-thumb artist-thumb">
+            <div className="media-card-thumb artist-thumb media-anim-image">
                 <img
                     src={imageSrc}
                     alt={artist.image ? artist.name : "Artist placeholder"}
@@ -19,7 +19,9 @@ export default function ArtistCard({artist}: ArtistCardProps) {
                 />
             </div>
             <div className="media-card-body">
-                <h5 className="media-card-title" title={artist.name}>{artist.name}</h5>
+                <h5 className="media-card-title media-anim-title" title={artist.name}>
+                    {artist.name}
+                </h5>
             </div>
         </article>
     );

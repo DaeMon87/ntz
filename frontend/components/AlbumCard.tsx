@@ -11,7 +11,7 @@ export default function AlbumCard({album}: AlbumCardProps) {
 
     return (
         <article className="media-card album-card card card-holo green">
-            <div className="media-card-thumb">
+            <div className="media-card-thumb media-anim-image">
                 <img
                     src={coverSrc}
                     alt={album.coverArt ? `${album.name} cover art` : "Album cover placeholder"}
@@ -19,8 +19,10 @@ export default function AlbumCard({album}: AlbumCardProps) {
                 />
             </div>
             <div className="media-card-body">
-                <h5 className="media-card-title" title={album.name}>{album.name}</h5>
-                <p className="media-card-meta" title={album.artist}>
+                <h5 className="media-card-title media-anim-title" title={album.name}>
+                    {album.name}
+                </h5>
+                <p className="media-card-meta media-anim-meta" title={album.artist}>
                     {album.artist}
                     {album.year ? ` · ${album.year}` : ""}
                 </p>
