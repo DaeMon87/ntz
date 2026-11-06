@@ -18,19 +18,19 @@ export default function Home() {
                 />
             </header>
 
-            <HomeSection title="Recently Added Tracks">
+            <HomeSection title="Recently Added Tracks" viewAllTo="/tracks">
                 {recentlyAddedTracks.map((track) => (
                     <TrackCard key={track.id} track={track} />
                 ))}
             </HomeSection>
 
-            <HomeSection title="Recently Added Artists">
+            <HomeSection title="Recently Added Artists" viewAllTo="/artists">
                 {recentlyAddedArtists.map((artist) => (
                     <ArtistCard key={artist.id} artist={artist} />
                 ))}
             </HomeSection>
 
-            <HomeSection title="Recently Added Albums">
+            <HomeSection title="Recently Added Albums" viewAllTo="/albums">
                 {recentlyAddedAlbums.map((album) => (
                     <AlbumCard key={album.id} album={album} />
                 ))}

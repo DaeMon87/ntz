@@ -56,6 +56,12 @@ func (sc *SiteController) createWebsiteRouter() {
 
 	frontendRoutes := []string{
 		"/",
+		"/tracks",
+		"/albums",
+		"/artists",
+		"/genres",
+		"/statistics",
+		"/settings",
 		"/about",
 		"/library",
 	}
