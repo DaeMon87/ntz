@@ -48,8 +48,8 @@ frontend-install: # Install frontend dependencies
 	npm ci
 
 .PHONY: local-build
-local-build: setup-output frontend # Build the project for local
-	go build -o=./output/${BINARY_NAME} ${MAIN_PACKAGE_PATH}
+local-build: setup-output frontend # Build the project for local (tag run_as_local -> config/local)
+	go build -tags run_as_local -o=./output/${BINARY_NAME} ${MAIN_PACKAGE_PATH}
 
 .PHONY: local-run
 local-run: local-build # Run the project locally
@@ -100,7 +100,3 @@ docker-buildx-recreate: # Recreate the multi-arch buildx builder (run after netw
 	docker buildx create --name $(DOCKER_BUILDX_BUILDER) --driver docker-container
 	docker buildx inspect $(DOCKER_BUILDX_BUILDER) --bootstrap
 	docker buildx use $(DOCKER_BUILDX_DEFAULT)
-
-.PHONY: update-packages
-update-packages: # Build the project
-	GOPRIVATE=code.directpay.online/* go get -u ./...
