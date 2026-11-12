@@ -92,7 +92,9 @@ RUN apk --no-cache add ca-certificates python3 curl \
 		https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp \
 	&& chmod a+rx /usr/bin/yt-dlp \
 	&& apk del curl \
-	&& adduser -D -H -u 10001 appuser
+	&& adduser -D -H -u 10001 appuser \
+	&& mkdir -p /data \
+	&& chown appuser:appuser /data
 
 COPY --from=mwader/static-ffmpeg:7.1 /ffmpeg /usr/local/bin/
 COPY --from=mwader/static-ffmpeg:7.1 /ffprobe /usr/local/bin/
@@ -103,6 +105,9 @@ COPY --chown=appuser:appuser assets ./assets
 COPY --chown=appuser:appuser config ./config
 COPY --chown=appuser:appuser views ./views
 COPY --chown=appuser:appuser --from=react-builder /app/public ./public
+
+# SQLite library DB; mount a named/host volume here at runtime.
+VOLUME ["/data"]
 
 EXPOSE 8080
 

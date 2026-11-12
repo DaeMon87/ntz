@@ -1,8 +1,8 @@
 import * as React from "react";
-import {getSampleHomeData} from "../data/sampleHomeData";
+import {getAllTracks} from "../data/sampleHomeData";
 
 function getGenreList(): string[] {
-    const genres = getSampleHomeData().recentlyAddedTracks.map((track) => track.genre);
+    const genres = getAllTracks().map((track) => track.genre);
     return [...new Set(genres)].sort((a, b) => a.localeCompare(b));
 }
 

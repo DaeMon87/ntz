@@ -1,14 +1,16 @@
 import * as React from "react";
-import {getSampleHomeData} from "../data/sampleHomeData";
+import {getAllAlbums, getAllArtists, getAllTracks} from "../data/sampleHomeData";
 
 export default function Statistics() {
-    const data = getSampleHomeData();
-    const genreCount = new Set(data.recentlyAddedTracks.map((track) => track.genre)).size;
+    const tracks = getAllTracks();
+    const albums = getAllAlbums();
+    const artists = getAllArtists();
+    const genreCount = new Set(tracks.map((track) => track.genre)).size;
 
     const stats = [
-        {label: "Tracks", value: data.recentlyAddedTracks.length},
-        {label: "Albums", value: data.recentlyAddedAlbums.length},
-        {label: "Artists", value: data.recentlyAddedArtists.length},
+        {label: "Tracks", value: tracks.length},
+        {label: "Albums", value: albums.length},
+        {label: "Artists", value: artists.length},
         {label: "Genres", value: genreCount},
     ];
 

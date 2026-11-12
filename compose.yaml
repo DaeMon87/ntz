@@ -8,3 +8,8 @@ services:
     image: ntz:dev
     ports:
       - 9005:8080
+    volumes:
+      - ntz-data:/data
+
+volumes:
+  ntz-data:

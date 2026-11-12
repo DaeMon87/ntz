@@ -6,11 +6,13 @@ import (
 )
 
 const (
-	KeyLogLevel string = "LogLevel"
+	KeyLogLevel   string = "LogLevel"
+	KeySQLitePath string = "SQLitePath"
 
 	DefaultApplicationName string = "Ntz"
 	DefaultListenPort      string = "8000"
 	DefaultLogLevel        int    = 2 // INFO
+	DefaultSQLitePath      string = "./data/ntz.db"
 )
 
 type NtzConfig struct {
@@ -24,6 +26,14 @@ func (c NtzConfig) GetLogLevel() string {
 		return loglevel
 	}
 	return "INFO"
+}
+
+func (c NtzConfig) GetSQLitePath() string {
+	path := c.store.GetString(KeySQLitePath, DefaultSQLitePath)
+	if path == "" {
+		return DefaultSQLitePath
+	}
+	return path
 }
 
 func LoadConfig(caller, override string) (NtzConfig, error) {

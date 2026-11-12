@@ -1,9 +1,9 @@
 import * as React from "react";
 import AlbumCard from "../components/AlbumCard";
-import {getSampleHomeData} from "../data/sampleHomeData";
+import {getAllAlbums} from "../data/sampleHomeData";
 
 export default function Albums() {
-    const {recentlyAddedAlbums} = getSampleHomeData();
+    const albums = getAllAlbums();
 
     return (
         <div className="page-shell">
@@ -12,7 +12,7 @@ export default function Albums() {
                 <p>Browse album information from the collection.</p>
             </header>
             <div className="page-card-grid">
-                {recentlyAddedAlbums.map((album) => (
+                {albums.map((album) => (
                     <AlbumCard key={album.id} album={album} />
                 ))}
             </div>

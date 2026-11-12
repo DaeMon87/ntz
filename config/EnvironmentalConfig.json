@@ -3,5 +3,6 @@
     "MongoDBAddress": "10.91.132.15:27017",
 	"MongoDBUsername": "loggingUser",
     "MongoDBPassword": "Welcome1$",
-	"Port": "8080"
+	"Port": "8080",
+	"SQLitePath": "/data/ntz.db"
 }

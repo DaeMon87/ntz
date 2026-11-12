@@ -1,0 +1,5 @@
+{
+    "LogLevel": "INFO",
+    "Port": "8080",
+    "SQLitePath": "/data/ntz.db"
+}

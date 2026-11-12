@@ -10,6 +10,7 @@ import (
 	"syscall"
 
 	"github.com/DaeMon87/coretoolkit/logger"
+	"github.com/DaeMon87/ntz/src/collection"
 	cfg "github.com/DaeMon87/ntz/src/config"
 	"github.com/DaeMon87/ntz/src/web"
 )
@@ -35,6 +36,17 @@ func main() {
 	sLogger.Info(fmt.Sprintf("%s Starting up...", config.Core.ApplicationName))
 	sLogger.Info("App Version: ", Version)
 	sLogger.Info("Commit SHA: ", CommitSHA)
+
+	collectionSvc, err := collection.InitCollectionService(config, sLogger)
+	if err != nil {
+		log.Fatal("Collection Startup Error:", err)
+	}
+	defer func() {
+		if err := collectionSvc.Close(); err != nil {
+			sLogger.Error("Collection close error:", err)
+		}
+	}()
+	sLogger.Info("SQLite store ready at ", config.GetSQLitePath())
 
 	controller, err := web.InitSiteController(config, sLogger)
 	if err != nil {

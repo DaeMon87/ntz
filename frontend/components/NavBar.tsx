@@ -56,6 +56,17 @@ function GenresIcon() {
     );
 }
 
+function GrabberIcon() {
+    return (
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+                fill="currentColor"
+                d="M12 3v10.2l3.6-3.6 1.4 1.4L12 17 7 11l1.4-1.4L12 13.2V3h0ZM5 19h14v2H5v-2Z"
+            />
+        </svg>
+    );
+}
+
 function StatisticsIcon() {
     return (
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -115,6 +126,7 @@ const textLinks: TextLink[] = [
     {to: "/albums", label: "Albums", icon: <AlbumsIcon />},
     {to: "/artists", label: "Artists", icon: <ArtistsIcon />},
     {to: "/genres", label: "Genres", icon: <GenresIcon />},
+    {to: "/grab", label: "Grabber", icon: <GrabberIcon />},
 ];
 
 const iconLinks = [
@@ -279,31 +291,43 @@ export default function NavBar() {
                 )}
             </div>
 
-            {compact && menuOpen ? (
-                <div ref={menuRef} id="site-nav-menu" className="site-nav-menu" role="menu">
-                    {textLinks.map((link) => (
-                        <NavLink
-                            key={link.to}
-                            to={link.to}
-                            role="menuitem"
-                            className={linkClassName("site-nav-menu-link")}
-                        >
-                            <span className="site-nav-menu-icon">{link.icon}</span>
-                            {link.label}
-                        </NavLink>
-                    ))}
-                    <div className="site-nav-menu-divider" />
-                    {iconLinks.map((link) => (
-                        <NavLink
-                            key={link.to}
-                            to={link.to}
-                            role="menuitem"
-                            className={linkClassName("site-nav-menu-link site-nav-menu-link-icon")}
-                        >
-                            <span className="site-nav-menu-icon">{link.icon}</span>
-                            {link.label}
-                        </NavLink>
-                    ))}
+            {compact ? (
+                <div
+                    ref={menuRef}
+                    id="site-nav-menu"
+                    className={`site-nav-menu${menuOpen ? " is-open" : ""}`}
+                    role="menu"
+                    aria-hidden={!menuOpen}
+                >
+                    <div className="site-nav-menu-panel">
+                        <div className="site-nav-menu-inner">
+                            {textLinks.map((link) => (
+                                <NavLink
+                                    key={link.to}
+                                    to={link.to}
+                                    role="menuitem"
+                                    tabIndex={menuOpen ? 0 : -1}
+                                    className={linkClassName("site-nav-menu-link")}
+                                >
+                                    <span className="site-nav-menu-icon">{link.icon}</span>
+                                    {link.label}
+                                </NavLink>
+                            ))}
+                            <div className="site-nav-menu-divider" />
+                            {iconLinks.map((link) => (
+                                <NavLink
+                                    key={link.to}
+                                    to={link.to}
+                                    role="menuitem"
+                                    tabIndex={menuOpen ? 0 : -1}
+                                    className={linkClassName("site-nav-menu-link site-nav-menu-link-icon")}
+                                >
+                                    <span className="site-nav-menu-icon">{link.icon}</span>
+                                    {link.label}
+                                </NavLink>
+                            ))}
+                        </div>
+                    </div>
                 </div>
             ) : null}
         </nav>
